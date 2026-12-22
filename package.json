@@ -1,0 +1,26 @@
+{
+  "name": "secure-llm-ingestion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-testable security boundary and evidence-checked ingestion workers for LLM extraction pipelines (n8n)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test security/*.test.cjs security/*.test.mjs ingestion/*.test.cjs ingestion/*.test.mjs",
+    "test:ingestion": "node --test ingestion/*.test.cjs ingestion/*.test.mjs",
+    "security:scan": "node security/secret-scan.mjs",
+    "security:ci": "node security/run-ci.mjs",
+    "n8n:build-selftest": "node security/n8n/build-selftest.mjs",
+    "check": "npm test && npm run security:scan",
+    "start": "node security/server.mjs",
+    "demo:setup": "node security/demo/setup-keycloak.mjs",
+    "demo:smoke": "node security/demo/smoke.mjs",
+    "demo:login": "node security/demo/login.mjs"
+  },
+  "dependencies": {
+    "jose": "^6.0.0"
+  }
+}
