@@ -1,0 +1,28 @@
+# Local/runtime and credential files
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.db
+n8n-data/
+__pycache__/
+.venv/
+.DS_Store
+
+# Keep exported workflows out until credentials and execution data are reviewed
+*.workflow.json
+
+# Security gateway dependencies, generated demo credentials and test reports
+node_modules/
+security/demo/runtime/
+reports/
+
+# Real source samples stay local
+representative source outputs/
+
+# Local research, connector configuration and live-instance metadata
+/RESEARCH/
+/.mcp.json
+/security/n8n/LIVE-REVIEW.md
+/security/n8n/deployment.json
+.claude/settings.local.json

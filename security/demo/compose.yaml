@@ -1,0 +1,28 @@
+name: secure-pipeline-demo
+services:
+  realm-import:
+    image: quay.io/keycloak/keycloak:26.8.1
+    user: '0'
+    entrypoint: ['/bin/bash', '-ec']
+    command:
+      - |
+        cp /run/demo-realm.json /import/secure-pipeline-realm.json
+        chown 1000:0 /import/secure-pipeline-realm.json
+        chmod 400 /import/secure-pipeline-realm.json
+    volumes:
+      - ./runtime/secure-pipeline-realm.json:/run/demo-realm.json:ro
+      - realm-import:/import
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.1
+    command: ['start-dev', '--import-realm']
+    environment:
+      KC_HOSTNAME: http://127.0.0.1:8080
+    ports:
+      - '127.0.0.1:8080:8080'
+    depends_on:
+      realm-import:
+        condition: service_completed_successfully
+    volumes:
+      - realm-import:/opt/keycloak/data/import:ro
+volumes:
+  realm-import:
