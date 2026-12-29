@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Offline-testable security boundary and evidence-checked ingestion workers for LLM extraction pipelines (n8n)",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=20"
   },

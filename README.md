@@ -76,4 +76,4 @@ npm run demo:setup && docker compose -f security/demo/compose.yaml up -d && npm 
 
 ## License
 
-MIT
+All rights reserved. You're welcome to read the code and run it to evaluate my work. Anything else needs my permission, see [LICENSE](LICENSE).
